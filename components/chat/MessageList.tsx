@@ -1,21 +1,23 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { Message, User } from '@/types';
+import type { ChatSummary, Message } from '@/types';
 import MessageBubble from './MessageBubble';
 
 interface MessageListProps {
   messages: Message[];
   currentUserId: string;
-  otherUser: User;
+  chat: ChatSummary;
 }
 
-export default function MessageList({ messages, currentUserId, otherUser }: MessageListProps) {
+export default function MessageList({ messages, currentUserId, chat }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
+  // Typing presence only exists for direct chats today — groups/channels don't track it yet.
+  const isTyping = chat.type === 'direct' && chat.user?.status === 'typing';
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, otherUser.status]);
+  }, [messages, isTyping]);
 
   return (
     <div className="scroll-thin flex-1 space-y-3 overflow-y-auto px-6 py-6">
@@ -27,7 +29,7 @@ export default function MessageList({ messages, currentUserId, otherUser }: Mess
         />
       ))}
 
-      {otherUser.status === 'typing' && (
+      {isTyping && (
         <div className="flex justify-start">
           <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-dark/5 bg-white px-4 py-3 shadow-bubble">
             <span className="h-1.5 w-1.5 animate-typing rounded-full bg-dark/40" />

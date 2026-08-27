@@ -1,11 +1,16 @@
+'use client';
+
 import Link from 'next/link';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 export default function Hero() {
+  const { t } = useT();
+
   return (
     <section className="relative overflow-hidden bg-grid-glow">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pb-24 pt-20 text-center md:pt-28">
         <span className="animate-fade-up rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-          150+ tilda real vaqtda muloqot
+          {t('hero.badge')}
         </span>
 
         <h1
@@ -37,8 +42,7 @@ export default function Hero() {
           className="mt-6 max-w-xl animate-fade-up text-balance text-base text-dark/60 sm:text-lg"
           style={{ animationDelay: '160ms' }}
         >
-          iChat orqali istalgan tilda yozing — suhbatdoshingiz o&apos;z tilida o&apos;qiydi.
-          Tezkor, xavfsiz va aqlli xabar almashish tajribasi.
+          {t('hero.subtitle')}
         </p>
 
         <div
@@ -49,13 +53,13 @@ export default function Hero() {
             href="/register"
             className="rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-sky-600 hover:shadow-xl hover:shadow-primary/30"
           >
-            Boshlash
+            {t('hero.start')}
           </Link>
           <Link
             href="#demo"
             className="rounded-full border border-dark/10 bg-white px-8 py-3.5 text-sm font-semibold text-dark transition hover:-translate-y-0.5 hover:border-dark/20"
           >
-            Demo ko&apos;rish
+            {t('hero.demo')}
           </Link>
         </div>
 

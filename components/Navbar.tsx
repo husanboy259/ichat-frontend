@@ -1,6 +1,11 @@
+'use client';
+
 import Link from 'next/link';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 export default function Navbar() {
+  const { t } = useT();
+
   return (
     <header className="sticky top-0 z-50 border-b border-dark/5 bg-light/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -15,10 +20,10 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-8 text-sm font-medium text-dark/70 md:flex">
           <Link href="/#xususiyatlar" className="transition hover:text-dark">
-            Xususiyatlar
+            {t('nav.features')}
           </Link>
           <Link href="/#demo" className="transition hover:text-dark">
-            Demo
+            {t('nav.demo')}
           </Link>
         </div>
 
@@ -26,7 +31,7 @@ export default function Navbar() {
           href="/login"
           className="rounded-full bg-dark px-5 py-2 text-sm font-semibold text-white transition hover:bg-primary"
         >
-          Kirish
+          {t('nav.login')}
         </Link>
       </nav>
     </header>

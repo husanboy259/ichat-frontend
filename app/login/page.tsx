@@ -8,10 +8,10 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <AuthCard
-      title="Xush kelibsiz"
-      subtitle="Suhbatlaringizni davom ettirish uchun kiring"
-      footerText="Hisobingiz yo'qmi?"
-      footerLinkLabel="Ro'yxatdan o'tish"
+      titleKey="auth.loginTitle"
+      subtitleKey="auth.loginSubtitle"
+      footerTextKey="auth.noAccount"
+      footerLinkKey="auth.submitRegister"
       footerLinkHref="/register"
     >
       <LoginForm />

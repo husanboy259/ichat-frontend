@@ -1,43 +1,53 @@
-import type { User } from '@/types';
+import type { ChatSummary } from '@/types';
+import { chatDisplayName } from '@/lib/format';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 interface ChatHeaderProps {
-  user: User;
+  chat: ChatSummary;
   onToggleInfo: () => void;
 }
 
-const statusLabel: Record<User['status'], string> = {
-  online: 'Onlayn',
-  typing: 'yozmoqda...',
-  offline: 'Oxirgi marta ko\u2018rilgan bugun',
-};
+export default function ChatHeader({ chat, onToggleInfo }: ChatHeaderProps) {
+  const { t } = useT();
+  const name = chatDisplayName(chat);
 
-export default function ChatHeader({ user, onToggleInfo }: ChatHeaderProps) {
+  const subtitle =
+    chat.type === 'direct'
+      ? chat.user?.status === 'online'
+        ? t('chat.online')
+        : chat.user?.status === 'typing'
+          ? t('chat.typing')
+          : t('chat.lastSeen')
+      : chat.type === 'channel'
+        ? t('channel.subtitle').replace('{count}', String(chat.memberCount))
+        : t('group.subtitle').replace('{count}', String(chat.memberCount));
+
   return (
     <div className="flex items-center gap-3 border-b border-dark/5 bg-white px-6 py-3.5">
       <div
         className="flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-semibold text-white"
-        style={{ backgroundColor: user.avatarColor }}
+        style={{ backgroundColor: chat.avatarColor ?? '#0EA5E9' }}
       >
-        {user.username.charAt(0)}
+        {name.charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-dark">{user.username}</p>
+        <p className="truncate text-sm font-semibold text-dark">{name}</p>
         <p
           className={`text-xs ${
-            user.status === 'typing'
+            chat.type === 'direct' && chat.user?.status === 'typing'
               ? 'font-medium text-accent'
-              : user.status === 'online'
+              : chat.type === 'direct' && chat.user?.status === 'online'
                 ? 'text-secondary'
                 : 'text-dark/40'
           }`}
         >
-          {statusLabel[user.status]}
+          {subtitle}
         </p>
       </div>
 
       <button
         onClick={onToggleInfo}
-        aria-label="Suhbat ma'lumotini ko'rsatish"
+        aria-label={t('chat.info')}
         className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-dark/40 transition hover:bg-light hover:text-dark"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

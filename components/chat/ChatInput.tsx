@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 interface ChatInputProps {
   onSend: (text: string) => void;
@@ -9,6 +10,7 @@ interface ChatInputProps {
 const EMOJIS = ['😀', '😂', '😍', '👍', '🙏', '🎉', '🔥', '😢', '😮', '❤️', '👋', '🤝'];
 
 export default function ChatInput({ onSend }: ChatInputProps) {
+  const { t } = useT();
   const [text, setText] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
 
@@ -45,7 +47,7 @@ export default function ChatInput({ onSend }: ChatInputProps) {
         <button
           type="button"
           onClick={() => setShowEmoji((v) => !v)}
-          aria-label="Emoji tanlash"
+          aria-label={t('chat.emoji')}
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl transition ${
             showEmoji ? 'bg-primary/10 text-primary' : 'text-dark/40 hover:bg-light'
           }`}
@@ -57,14 +59,14 @@ export default function ChatInput({ onSend }: ChatInputProps) {
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Xabar yozing..."
+          placeholder={t('chat.messagePlaceholder')}
           className="flex-1 rounded-full border border-dark/10 bg-light px-5 py-2.5 text-sm outline-none transition placeholder:text-dark/30 focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
 
         <button
           type="submit"
           disabled={!text.trim()}
-          aria-label="Yuborish"
+          aria-label={t('chat.send')}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

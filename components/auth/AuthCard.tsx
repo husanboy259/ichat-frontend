@@ -1,22 +1,28 @@
+'use client';
+
 import Link from 'next/link';
+import { useT } from '@/lib/i18n/LanguageProvider';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 interface AuthCardProps {
-  title: string;
-  subtitle: string;
+  titleKey: TranslationKey;
+  subtitleKey: TranslationKey;
   children: React.ReactNode;
-  footerText: string;
-  footerLinkLabel: string;
+  footerTextKey: TranslationKey;
+  footerLinkKey: TranslationKey;
   footerLinkHref: string;
 }
 
 export default function AuthCard({
-  title,
-  subtitle,
+  titleKey,
+  subtitleKey,
   children,
-  footerText,
-  footerLinkLabel,
+  footerTextKey,
+  footerLinkKey,
   footerLinkHref,
 }: AuthCardProps) {
+  const { t } = useT();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-grid-glow bg-light px-6 py-12">
       <div className="w-full max-w-md">
@@ -28,16 +34,16 @@ export default function AuthCard({
         </Link>
 
         <div className="rounded-2xl border border-dark/5 bg-white p-8 shadow-xl shadow-dark/5">
-          <h1 className="font-display text-2xl font-bold text-dark">{title}</h1>
-          <p className="mt-1.5 text-sm text-dark/50">{subtitle}</p>
+          <h1 className="font-display text-2xl font-bold text-dark">{t(titleKey)}</h1>
+          <p className="mt-1.5 text-sm text-dark/50">{t(subtitleKey)}</p>
 
           <div className="mt-8">{children}</div>
         </div>
 
         <p className="mt-6 text-center text-sm text-dark/50">
-          {footerText}{' '}
+          {t(footerTextKey)}{' '}
           <Link href={footerLinkHref} className="font-semibold text-primary hover:underline">
-            {footerLinkLabel}
+            {t(footerLinkKey)}
           </Link>
         </p>
       </div>

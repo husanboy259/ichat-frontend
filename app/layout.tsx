@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Inter } from 'next/font/google';
 import SiteChrome from '@/components/SiteChrome';
+import { LanguageProvider } from '@/lib/i18n/LanguageProvider';
 import './globals.css';
 
 const displayFont = Space_Grotesk({
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uz" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body className="font-body antialiased bg-light text-dark">
-        <SiteChrome>{children}</SiteChrome>
+        <LanguageProvider>
+          <SiteChrome>{children}</SiteChrome>
+        </LanguageProvider>
       </body>
     </html>
   );

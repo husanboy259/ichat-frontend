@@ -1,4 +1,5 @@
 import type { Message } from '@/types';
+import { formatTime } from '@/lib/format';
 
 interface MessageBubbleProps {
   message: Message;
@@ -42,7 +43,7 @@ export default function MessageBubble({ message, isOwn }: MessageBubbleProps) {
             isOwn ? 'text-white/70' : 'text-dark/35'
           }`}
         >
-          <span>{message.createdAt}</span>
+          <span>{formatTime(message.createdAt)}</span>
           {isOwn && <ReadReceipt isRead={message.isRead} />}
         </div>
       </div>

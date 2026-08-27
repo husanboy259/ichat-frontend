@@ -7,6 +7,7 @@ import GoogleButton from './GoogleButton';
 import AuthDivider from './AuthDivider';
 import { registerUser } from '@/lib/api';
 import { formatPhoneNumber, isValidPhoneNumber } from '@/lib/phone';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 interface FormState {
   username: string;
@@ -41,6 +42,7 @@ function validate(values: FormState): FormErrors {
 
 export default function RegisterForm() {
   const router = useRouter();
+  const { t } = useT();
   const [values, setValues] = useState<FormState>({
     username: '',
     phone: '+998 ',
@@ -88,7 +90,7 @@ export default function RegisterForm() {
 
   return (
     <div>
-      <GoogleButton label="Google orqali ro'yxatdan o'tish" onClick={handleGoogleSignUp} />
+      <GoogleButton label={t('auth.googleRegister')} onClick={handleGoogleSignUp} />
       <AuthDivider />
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -100,7 +102,7 @@ export default function RegisterForm() {
 
         <AuthInput
           id="username"
-          label="Username"
+          label={t('auth.username')}
           value={values.username}
           onChange={(v) => handleChange('username', v)}
           placeholder="aziza_dev"
@@ -124,7 +126,7 @@ export default function RegisterForm() {
         />
         <AuthInput
           id="phone"
-          label="Telefon raqam"
+          label={t('auth.phone')}
           type="tel"
           inputMode="tel"
           value={values.phone}
@@ -145,11 +147,11 @@ export default function RegisterForm() {
         />
         <AuthInput
           id="password"
-          label="Parol"
+          label={t('auth.password')}
           type="password"
           value={values.password}
           onChange={(v) => handleChange('password', v)}
-          placeholder="Kamida 6 ta belgi"
+          placeholder={t('auth.passwordMin')}
           autoComplete="new-password"
           error={errors.password}
           icon={
@@ -178,7 +180,7 @@ export default function RegisterForm() {
           disabled={isSubmitting}
           className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Yuborilmoqda..." : "Ro'yxatdan o'tish"}
+          {isSubmitting ? t('auth.sending') : t('auth.submitRegister')}
         </button>
       </form>
     </div>

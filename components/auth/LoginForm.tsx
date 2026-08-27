@@ -8,6 +8,7 @@ import GoogleButton from './GoogleButton';
 import AuthDivider from './AuthDivider';
 import { loginUser } from '@/lib/api';
 import { formatPhoneNumber, isValidPhoneNumber } from '@/lib/phone';
+import { useT } from '@/lib/i18n/LanguageProvider';
 
 interface FormState {
   phone: string;
@@ -35,6 +36,7 @@ function validate(values: FormState): FormErrors {
 
 export default function LoginForm() {
   const router = useRouter();
+  const { t } = useT();
   const [values, setValues] = useState<FormState>({ phone: '+998 ', password: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,12 +75,12 @@ export default function LoginForm() {
 
   function handleGoogleLogin() {
     // TODO: backend tayyor bo'lganda Google OAuth oqimini ulash
-    setErrors({ form: 'Google orqali kirish tez orada qo\u2018shiladi.' });
+    setErrors({ form: t('auth.googleSoon') });
   }
 
   return (
     <div>
-      <GoogleButton label="Google orqali kirish" onClick={handleGoogleLogin} />
+      <GoogleButton label={t('auth.googleLogin')} onClick={handleGoogleLogin} />
       <AuthDivider />
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -90,7 +92,7 @@ export default function LoginForm() {
 
         <AuthInput
           id="phone"
-          label="Telefon raqam"
+          label={t('auth.phone')}
           type="tel"
           inputMode="tel"
           value={values.phone}
@@ -113,7 +115,7 @@ export default function LoginForm() {
         <div>
           <AuthInput
             id="password"
-            label="Parol"
+            label={t('auth.password')}
             type="password"
             value={values.password}
             onChange={(v) => handleChange('password', v)}
@@ -142,7 +144,7 @@ export default function LoginForm() {
           />
           <div className="mt-2 text-right">
             <Link href="#" className="text-xs font-medium text-primary hover:underline">
-              Parolni unutdingizmi?
+              {t('auth.forgotPassword')}
             </Link>
           </div>
         </div>
@@ -152,7 +154,7 @@ export default function LoginForm() {
           disabled={isSubmitting}
           className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Tekshirilmoqda..." : "Kirish"}
+          {isSubmitting ? t('auth.checking') : t('auth.submitLogin')}
         </button>
       </form>
     </div>
