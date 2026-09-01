@@ -7,3 +7,6 @@ node_modules
 node_modules
 .env
 lib/generated
+
+.vercel
+.env*.local
